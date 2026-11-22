@@ -16,6 +16,14 @@
         .nkust-text-blue { color: var(--nkust-blue); }
         
         details > summary { list-style: none; cursor: pointer; }
+
+        /* 按鈕不要被反白選取（連點、雙擊標題時不會出現藍色選取效果），手機點一下也不會閃灰色框。答案內容仍然可以選取、複製 */
+        details > summary,
+        .dept-tab {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
         details > summary::-webkit-details-marker { display: none; }
 
         /* 點擊標題列後，瀏覽器會自動在外面畫一圈黑色「焦點外框」。
