@@ -273,6 +273,16 @@ function generateQuestionId(categoryId) {
 
 // 拖拽功能實現
 function enableDragAndDrop() {
+    let dropPosition = 'bottom'; // 記錄目前提示線是在 'top' 還是 'bottom'
+
+    function calcInsertIndex(fromIndex, targetIndex, pos, sameList) {
+        let insertAt = pos === 'bottom' ? targetIndex + 1 : targetIndex;
+        if (sameList && fromIndex < insertAt) {
+            insertAt -= 1;
+        }
+        return Math.max(0, insertAt);
+    }
+
     // 類別拖拽
     function handleCategoryDragStart(e, categoryIndex) {
         draggedElement = e.currentTarget;
@@ -282,7 +292,7 @@ function enableDragAndDrop() {
         
         e.currentTarget.classList.add('dragging');
         e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/html', e.currentTarget.outerHTML);
+        e.dataTransfer.setData('text/plain', '');
     }
     
     function handleCategoryDragEnd(e) {
@@ -291,30 +301,24 @@ function enableDragAndDrop() {
     }
     
     function handleCategoryDragOver(e) {
+        if (draggedType !== 'category') return;
         e.preventDefault();
         e.dataTransfer.dropEffect = 'move';
         
         const categoryCard = e.currentTarget;
         const rect = categoryCard.getBoundingClientRect();
-        const midY = rect.top + rect.height / 2;
-        
-        if (e.clientY < midY) {
-            showSortIndicator(categoryCard, 'top');
-        } else {
-            showSortIndicator(categoryCard, 'bottom');
-        }
+        dropPosition = e.clientY < rect.top + rect.height / 2 ? 'top' : 'bottom';
+        showSortIndicator(categoryCard, dropPosition);
     }
     
     function handleCategoryDrop(e, targetIndex) {
+        if (draggedType !== 'category') return;
         e.preventDefault();
         
-        if (draggedType === 'category' && draggedIndex !== targetIndex) {
-            const draggedCategory = faqData[draggedIndex];
-            faqData.splice(draggedIndex, 1);
-            
-            const newIndex = draggedIndex < targetIndex ? targetIndex - 1 : targetIndex;
+        const newIndex = calcInsertIndex(draggedIndex, targetIndex, dropPosition, true);
+        if (draggedIndex !== newIndex) {
+            const [draggedCategory] = faqData.splice(draggedIndex, 1);
             faqData.splice(newIndex, 0, draggedCategory);
-            
             renderEditMode();
             showNotification('類別順序已更新', 'success');
         }
@@ -324,7 +328,7 @@ function enableDragAndDrop() {
     
     // 問題拖拽
     function handleQuestionDragStart(e, categoryId, groupId, questionIndex) {
-        e.stopPropagation();   // 不要讓外層（類別、分組）也當成自己被拖
+        e.stopPropagation();
         draggedElement = e.currentTarget;
         draggedIndex = questionIndex;
         draggedType = 'question';
@@ -333,7 +337,7 @@ function enableDragAndDrop() {
         
         e.currentTarget.classList.add('dragging');
         e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/html', e.currentTarget.outerHTML);
+        e.dataTransfer.setData('text/plain', '');
     }
     
     function handleQuestionDragEnd(e) {
@@ -342,50 +346,38 @@ function enableDragAndDrop() {
     }
     
     function handleQuestionDragOver(e) {
+        if (draggedType !== 'question') return;
         e.preventDefault();
         e.stopPropagation();
         e.dataTransfer.dropEffect = 'move';
         
         const questionItem = e.currentTarget;
         const rect = questionItem.getBoundingClientRect();
-        const midY = rect.top + rect.height / 2;
-        
-        if (e.clientY < midY) {
-            showSortIndicator(questionItem, 'top');
-        } else {
-            showSortIndicator(questionItem, 'bottom');
-        }
+        dropPosition = e.clientY < rect.top + rect.height / 2 ? 'top' : 'bottom';
+        showSortIndicator(questionItem, dropPosition);
     }
     
     function handleQuestionDrop(e, targetCategoryId, targetGroupId, targetQuestionIndex) {
+        if (draggedType !== 'question') return;
         e.preventDefault();
         e.stopPropagation();
 
-        if (draggedType === 'question') {
-            const sourceList = getQuestionList(draggedCategoryId, draggedGroupId);
-            const targetList = getQuestionList(targetCategoryId, targetGroupId);
-            const draggedQuestion = sourceList[draggedIndex];
+        const sourceList = getQuestionList(draggedCategoryId, draggedGroupId);
+        const targetList = getQuestionList(targetCategoryId, targetGroupId);
+        const isSameList = sourceList === targetList;
+        const newIndex = calcInsertIndex(draggedIndex, targetQuestionIndex, dropPosition, isSameList);
 
-            // 從原位置移除
-            sourceList.splice(draggedIndex, 1);
-
-            // 計算新位置（同一串裡往下拖，移除後位置會少一格）
-            let newIndex = targetQuestionIndex;
-            if (sourceList === targetList && draggedIndex < targetQuestionIndex) {
-                newIndex = targetQuestionIndex - 1;
-            }
-
-            // 插入到新位置（可以拖到別的分組、別的類別）
+        if (!isSameList || draggedIndex !== newIndex) {
+            const [draggedQuestion] = sourceList.splice(draggedIndex, 1);
             targetList.splice(newIndex, 0, draggedQuestion);
-
             renderEditMode();
-            showNotification('問題順序已更新', 'success');
+            showNotification('問題已移動', 'success');
         }
 
         clearDragStyles();
     }
 
-    // 分組拖拽（只能在同一個類別裡調整順序）
+    // 分組拖拽 & 接收拖入問題（整張分組卡片連動）
     function handleGroupDragStart(e, categoryId, groupIndex) {
         e.stopPropagation();
         draggedElement = e.currentTarget;
@@ -395,40 +387,66 @@ function enableDragAndDrop() {
 
         e.currentTarget.classList.add('dragging');
         e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/html', e.currentTarget.outerHTML);
+        e.dataTransfer.setData('text/plain', '');
+    }
+
+    function handleGroupDragEnd(e) {
+        e.currentTarget.classList.remove('dragging');
+        clearDragStyles();
     }
 
     function handleGroupDragOver(e) {
-        if (draggedType !== 'group') return;
         e.preventDefault();
         e.stopPropagation();
         e.dataTransfer.dropEffect = 'move';
 
-        const header = e.currentTarget;
-        const rect = header.getBoundingClientRect();
-        showSortIndicator(header, e.clientY < rect.top + rect.height / 2 ? 'top' : 'bottom');
+        const groupCard = e.currentTarget;
+        if (draggedType === 'group') {
+            const rect = groupCard.getBoundingClientRect();
+            dropPosition = e.clientY < rect.top + rect.height / 2 ? 'top' : 'bottom';
+            showSortIndicator(groupCard, dropPosition);
+        } else if (draggedType === 'question') {
+            clearDragStyles();
+            groupCard.classList.add('drag-over');
+        }
     }
 
     function handleGroupDrop(e, targetCategoryId, targetIndex) {
-        if (draggedType !== 'group') return;
         e.preventDefault();
         e.stopPropagation();
 
-        if (draggedCategoryId === targetCategoryId && draggedIndex !== targetIndex) {
+        if (draggedType === 'group' && draggedCategoryId === targetCategoryId) {
             const cat = faqData.find(c => c.id === targetCategoryId);
-            const [movedGroup] = cat.groups.splice(draggedIndex, 1);
-            const newIndex = draggedIndex < targetIndex ? targetIndex - 1 : targetIndex;
-            cat.groups.splice(newIndex, 0, movedGroup);
-
-            renderEditMode();
-            showNotification('分組順序已更新', 'success');
+            const newIndex = calcInsertIndex(draggedIndex, targetIndex, dropPosition, true);
+            if (draggedIndex !== newIndex) {
+                const [movedGroup] = cat.groups.splice(draggedIndex, 1);
+                cat.groups.splice(newIndex, 0, movedGroup);
+                renderEditMode();
+                showNotification('分組順序已更新', 'success');
+            }
+        } else if (draggedType === 'question') {
+            // 直接丟進這個分組的最後面（空分組也能直接拖進去）
+            const cat = faqData.find(c => c.id === targetCategoryId);
+            const grp = cat.groups[targetIndex];
+            if (grp) {
+                const sourceList = getQuestionList(draggedCategoryId, draggedGroupId);
+                const [draggedQuestion] = sourceList.splice(draggedIndex, 1);
+                grp.questions.push(draggedQuestion);
+                renderEditMode();
+                showNotification(`已移入「${grp.groupName || '未命名分組'}」`, 'success');
+            }
         }
 
         clearDragStyles();
     }
 
-    // 輔助函數
+    // 輔助函數（避免重複重建 DOM 導致閃爍）
     function showSortIndicator(element, position) {
+        const existing = element.querySelector(':scope > .sort-indicator');
+        if (existing) {
+            existing.className = `sort-indicator show ${position}`;
+            return;
+        }
         clearDragStyles();
         const indicator = document.createElement('div');
         indicator.className = `sort-indicator show ${position}`;
@@ -451,6 +469,7 @@ function enableDragAndDrop() {
     window.handleQuestionDragOver = handleQuestionDragOver;
     window.handleQuestionDrop = handleQuestionDrop;
     window.handleGroupDragStart = handleGroupDragStart;
+    window.handleGroupDragEnd = handleGroupDragEnd;
     window.handleGroupDragOver = handleGroupDragOver;
     window.handleGroupDrop = handleGroupDrop;
 }
@@ -734,28 +753,26 @@ function renderQuestionItem(category, group, question, questionIndex) {
 `;
 }
 
-// 一個分組的區塊（藍底白字的名稱 + 底下的問題）
+// 一個分組的區塊（整張卡片可拖曳、也可直接接收拖入的問題）
 function renderGroupBox(category, group, groupIndex) {
     const expanded = expandedGroups[group.id] !== false;
     const editing = editingGroup === group.id;
     const questionsHtml = group.questions.length === 0
-        ? `<div class="p-4 text-center text-sm text-gray-500 border-2 border-dashed border-gray-300 rounded-lg"
-                ondragover="handleQuestionDragOver(event)"
-                ondrop="handleQuestionDrop(event, '${category.id}', '${group.id}', 0)">
-               此分組尚無問題（可以按右上角的「＋」新增，或把其他問題拖進來）
+        ? `<div class="p-4 text-center text-sm text-gray-500 border-2 border-dashed border-gray-300 rounded-lg pointer-events-none">
+               此分組尚無問題（可以按右上角的「＋」新增，或直接把問題拖進這個藍框）
            </div>`
         : group.questions.map((q, qi) => renderQuestionItem(category, group, q, qi)).join('');
 
     return `
-        <div class="rounded-xl border-2 border-[#c9d3e6] bg-[#f4f6fb] p-3 space-y-3">
-            <div class="flex items-center justify-between"
-                 draggable="true"
-                 ondragstart="handleGroupDragStart(event, '${category.id}', ${groupIndex})"
-                 ondragend="handleQuestionDragEnd(event)"
-                 ondragover="handleGroupDragOver(event)"
-                 ondrop="handleGroupDrop(event, '${category.id}', ${groupIndex})">
+        <div class="rounded-xl border-2 border-[#c9d3e6] bg-[#f4f6fb] p-3 space-y-3 transition-colors"
+             draggable="true"
+             ondragstart="handleGroupDragStart(event, '${category.id}', ${groupIndex})"
+             ondragend="handleGroupDragEnd(event)"
+             ondragover="handleGroupDragOver(event)"
+             ondrop="handleGroupDrop(event, '${category.id}', ${groupIndex})">
+            <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-3 flex-1">
-                    <div class="drag-handle p-1" title="拖拽移動分組">
+                    <div class="drag-handle p-1 cursor-grab" title="拖拽移動整組分組">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <line x1="3" y1="6" x2="21" y2="6"/>
                             <line x1="3" y1="12" x2="21" y2="12"/>
@@ -820,7 +837,6 @@ function renderGroupBox(category, group, groupIndex) {
         </div>
     `;
 }
-
 // 類別展開後的內容：直屬問題 + 各個分組
 function renderCategoryBody(category) {
     const directHtml = category.questions.map((q, qi) => renderQuestionItem(category, null, q, qi)).join('');
