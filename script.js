@@ -1222,7 +1222,7 @@ function toggleMode() {
 function exportJSON() {
     const dataStr = JSON.stringify(faqData, null, 2);
     const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-    const exportFileDefaultName = `faq_${currentDepartment}_${new Date().toISOString().split('T')[0]}.json`;
+    const exportFileDefaultName = `faq_${currentDepartment}.json`; // ← 去掉日期，直接匯出 faq_部門代碼.json
     const linkElement = document.createElement('a');
     linkElement.setAttribute('href', dataUri);
     linkElement.setAttribute('download', exportFileDefaultName);
