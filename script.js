@@ -271,9 +271,84 @@ function generateQuestionId(categoryId) {
     return `${departmentCode}_c${classNumber}_${classNumber}${newQuestionNumber}`;
 }
 
+
+
 // 拖拽功能實現
 function enableDragAndDrop() {
     let dropPosition = 'bottom'; // 記錄目前提示線是在 'top' 還是 'bottom'
+
+    // ==================== 自動捲動視窗（同時支援 window 與內層捲動容器） ====================
+    let autoScrollFrame = null;
+    let currentDragClientY = null;
+
+    // 找出真正有捲軸的容器（如果都沒有就捲動 window）
+    function getScrollTarget() {
+        const candidates = [
+            document.getElementById('editMode'),
+            document.getElementById('categoriesContainer'),
+            document.querySelector('main')
+        ];
+        for (const el of candidates) {
+            if (el && el.scrollHeight > el.clientHeight) {
+                const style = getComputedStyle(el);
+                if (/(auto|scroll)/.test(style.overflowY)) return el;
+            }
+        }
+        return window;
+    }
+
+    function autoScrollLoop() {
+        if (!draggedType || currentDragClientY === null) {
+            autoScrollFrame = null;
+            return;
+        }
+
+        const edgeThreshold = 120; // 距離視窗上下邊緣 120px 內開始捲動
+        const maxSpeed = 20;       // 捲動速度
+        const viewportHeight = window.innerHeight;
+        let deltaY = 0;
+
+        if (currentDragClientY < edgeThreshold) {
+            const intensity = (edgeThreshold - currentDragClientY) / edgeThreshold;
+            deltaY = -Math.ceil(maxSpeed * intensity);
+        } else if (currentDragClientY > viewportHeight - edgeThreshold) {
+            const intensity = (currentDragClientY - (viewportHeight - edgeThreshold)) / edgeThreshold;
+            deltaY = Math.ceil(maxSpeed * intensity);
+        }
+
+        if (deltaY !== 0) {
+            const target = getScrollTarget();
+            if (target === window) {
+                window.scrollBy(0, deltaY);
+            } else {
+                target.scrollTop += deltaY;
+            }
+        }
+
+        autoScrollFrame = requestAnimationFrame(autoScrollLoop);
+    }
+
+    // 關鍵：在 capture 階段監聽並允許 dragover，確保滑鼠移到頁面空白處或邊緣時座標不會斷掉
+    document.addEventListener('dragover', (e) => {
+        if (!draggedType) return;
+        e.preventDefault(); 
+        currentDragClientY = e.clientY;
+        if (!autoScrollFrame) {
+            autoScrollFrame = requestAnimationFrame(autoScrollLoop);
+        }
+    }, true);
+
+    const stopAutoScroll = () => {
+        currentDragClientY = null;
+        draggedType = null;
+        if (autoScrollFrame) {
+            cancelAnimationFrame(autoScrollFrame);
+            autoScrollFrame = null;
+        }
+    };
+    document.addEventListener('dragend', stopAutoScroll, true);
+    document.addEventListener('drop', stopAutoScroll, true);
+
 
     function calcInsertIndex(fromIndex, targetIndex, pos, sameList) {
         let insertAt = pos === 'bottom' ? targetIndex + 1 : targetIndex;
