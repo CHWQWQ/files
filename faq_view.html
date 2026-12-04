@@ -554,18 +554,20 @@ function renderItem(q) {
 function renderCats(data) {
     return data.map(cat => {
         const direct = cat.questions.map(renderItem).join('');
-        const catTitle = (cat.categoryName || '').trim();
+        const rawGroups = cat.groups || [];
 
-        const groups = (cat.groups || []).map(g => {
-            const grpTitle = (g.groupName || '').trim();
+        // 判斷是否為「只有 1 個分組，且外層沒有其他零散問題」
+        const isSingleGroupOnly = rawGroups.length === 1 && cat.questions.length === 0;
+
+        const groups = rawGroups.map(g => {
             const itemsHtml = g.questions.map(renderItem).join('');
 
-            // 如果分組名稱跟大分類名稱「一樣」（或沒有分組名稱），直接把問題拉出來，不畫綠色膠囊
-            if (!grpTitle || grpTitle === catTitle) {
+            // 只有唯一一個分組時，直接把問題拉出來，不畫綠色膠囊
+            if (isSingleGroupOnly) {
                 return itemsHtml;
             }
 
-            // 如果分組名稱跟大分類「不同」（例如「大專院校不利處境學生助學計畫」），才保留綠色膠囊
+            // 有 2 個以上分組（或外層同時有其他問題）時，保留綠色膠囊以維持層級結構
             return `
             <details class="grp">
                 <summary><span class="grp-pill">${escapeHtml(g.groupName)}</span><span class="grp-line"></span></summary>
