@@ -300,113 +300,57 @@
   {
     "id": "hd_c6_6",
     "categoryName": "輔導股長/老師可以怎麼做?",
-    "questions": [],
-    "groups": [
+    "questions": [
       {
-        "id": "hd_c6_g1",
-        "groupName": "要怎麼擔任輔導股長?有哪些任務?",
-        "questions": [
-          {
-            "id": "hd_c6_61",
-            "question": "要怎麼擔任輔導股長?有哪些任務?",
-            "answer": "由各班同學進行幹部遴選，協助輔導同學之相關事務\n任務1：熟悉諮輔組功能\n任務2：加入社群、按讚諮輔組追蹤粉絲頁\n任務3：分享或參加諮輔組活動!\n協助留意同學們的情緒與困擾，並適時轉介給老師。"
-          }
-        ]
+        "id": "hd_c6_61",
+        "question": "要怎麼擔任輔導股長?有哪些任務?",
+        "answer": "由各班同學進行幹部遴選，協助輔導同學之相關事務\n任務1：熟悉諮輔組功能\n任務2：加入社群、按讚諮輔組追蹤粉絲頁\n任務3：分享或參加諮輔組活動!\n協助留意同學們的情緒與困擾，並適時轉介給老師。"
       },
       {
-        "id": "hd_c6_g2",
-        "groupName": "擔任輔導股長的好處?",
-        "questions": [
-          {
-            "id": "hd_c6_62",
-            "question": "擔任輔導股長的好處?",
-            "answer": "1.學習助人技巧和心理健康知識，可以同時助人又利己喔。\n2.可以認識不同科系的同學。\n3.積極參與、表現優?者，會給予嘉獎?次，並學期末頒發感謝?鼓?乙張，感謝你協助捍衛同學身心健康的辛勞！"
-          }
-        ]
+        "id": "hd_c6_62",
+        "question": "擔任輔導股長的好處?",
+        "answer": "1.學習助人技巧和心理健康知識，可以同時助人又利己喔。\n2.可以認識不同科系的同學。\n3.積極參與、表現優?者，會給予嘉獎?次，並學期末頒發感謝?鼓?乙張，感謝你協助捍衛同學身心健康的辛勞！"
       },
       {
-        "id": "hd_c6_g3",
-        "groupName": "我是老師，碰到班上學生有些身心狀況，我可以怎麼做呢?",
-        "questions": [
-          {
-            "id": "hd_c6_63",
-            "question": "我是老師，碰到班上學生有些身心狀況，我可以怎麼做呢?",
-            "answer": "針對學生狀況可來電各系所輔導人員: <a href=\"https://osa.nkust.edu.tw/p/412-1154-10538.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/p/412-1154-10538.php</a>  諮詢，也可鼓勵學生使用學校諮輔資源及協助轉介(填寫轉介單): <a href=\"https://osa.nkust.edu.tw/p/412-1154-10427.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/p/412-1154-10427.php</a>  至諮輔組。可於上班時間來電：\n平日 建工、楠梓 服務時間為週一至週五，09：00 － 21：00；第一、燕巢、旗津 服務時間為週一至週五，09：00 － 17：00\n電話：07-3814526\n分機12529 、12550 (建工)\n分機31248(第一)\n分機22093(楠梓)\n分機18632、18634(燕巢)\n分機25091(旗津)"
-          }
-        ]
+        "id": "hd_c6_63",
+        "question": "我是老師，碰到班上學生有些身心狀況，我可以怎麼做呢?",
+        "answer": "針對學生狀況可來電各系所輔導人員: <a href=\"https://osa.nkust.edu.tw/p/412-1154-10538.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/p/412-1154-10538.php</a>  諮詢，也可鼓勵學生使用學校諮輔資源及協助轉介(填寫轉介單): <a href=\"https://osa.nkust.edu.tw/p/412-1154-10427.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/p/412-1154-10427.php</a>  至諮輔組。可於上班時間來電：\n平日 建工、楠梓 服務時間為週一至週五，09：00 － 21：00；第一、燕巢、旗津 服務時間為週一至週五，09：00 － 17：00\n電話：07-3814526\n分機12529 、12550 (建工)\n分機31248(第一)\n分機22093(楠梓)\n分機18632、18634(燕巢)\n分機25091(旗津)"
       },
       {
-        "id": "hd_c6_g4",
-        "groupName": "怎麼辨識需要關心的學生呢?",
-        "questions": [
-          {
-            "id": "hd_c6_64",
-            "question": "怎麼辨識需要關心的學生呢?",
-            "answer": "1.遇特殊或重大事件者：喪親、車禍\n2.有心理或精神疾患之傾向或困擾者：憂鬱症、焦慮症等\n3.有感情、人際、課業學習或生涯…等方面之嚴重困擾者。\n4.有自我傷害或自殺危機者。\n一般性問題或困擾，如：學習、自我了解、壓力調適、時間管理、兩性相處、人際關係…等，老師們亦可建議學生至諮輔組主動求助喔!"
-          }
-        ]
+        "id": "hd_c6_64",
+        "question": "怎麼辨識需要關心的學生呢?",
+        "answer": "1.遇特殊或重大事件者：喪親、車禍\n2.有心理或精神疾患之傾向或困擾者：憂鬱症、焦慮症等\n3.有感情、人際、課業學習或生涯…等方面之嚴重困擾者。\n4.有自我傷害或自殺危機者。\n一般性問題或困擾，如：學習、自我了解、壓力調適、時間管理、兩性相處、人際關係…等，老師們亦可建議學生至諮輔組主動求助喔!"
       },
       {
-        "id": "hd_c6_g5",
-        "groupName": "當學生不願意來諮輔組怎麼辦?",
-        "questions": [
-          {
-            "id": "hd_c6_65",
-            "question": "當學生不願意來諮輔組怎麼辦?",
-            "answer": "1.探詢擔憂，釐清對諮輔組的誤解。\n2.在學生同意留下聯絡方式給院系專輔人員，由我們主動聯繫學生。\n3.請老師或信任的朋友協助陪同。\n4.安排實施心理測驗、專題演講的方式，增加諮輔組與學生接觸的機會。\n5.邀請學生參加諮商組所辦的輔導活動，增加生活化及可接近性。"
-          }
-        ]
+        "id": "hd_c6_65",
+        "question": "當學生不願意來諮輔組怎麼辦?",
+        "answer": "1.探詢擔憂，釐清對諮輔組的誤解。\n2.在學生同意留下聯絡方式給院系專輔人員，由我們主動聯繫學生。\n3.請老師或信任的朋友協助陪同。\n4.安排實施心理測驗、專題演講的方式，增加諮輔組與學生接觸的機會。\n5.邀請學生參加諮商組所辦的輔導活動，增加生活化及可接近性。"
       },
       {
-        "id": "hd_c6_g6",
-        "groupName": "我是老師，想了解諮輔組項目中的「教師升等指標」",
-        "questions": [
-          {
-            "id": "hd_c6_66",
-            "question": "我是老師，想了解諮輔組項目中的「教師升等指標」",
-            "answer": "升等指標之項目，主要針對協助諮輔組所服務之學生為主，可參考下面細項(請點選): <a href=\"https://stu.nkust.edu.tw/p/404-1007-70464.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://stu.nkust.edu.tw/p/404-1007-70464.php</a>"
-          }
-        ]
+        "id": "hd_c6_66",
+        "question": "我是老師，想了解諮輔組項目中的「教師升等指標」",
+        "answer": "升等指標之項目，主要針對協助諮輔組所服務之學生為主，可參考下面細項(請點選): <a href=\"https://stu.nkust.edu.tw/p/404-1007-70464.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://stu.nkust.edu.tw/p/404-1007-70464.php</a>"
       }
     ]
   },
   {
     "id": "hd_c7_7",
     "categoryName": "休學/離校後的資源/其他疑問",
-    "questions": [],
-    "groups": [
+    "questions": [
       {
-        "id": "hd_c7_g1",
-        "groupName": "休學後還可以預約學校的諮商嗎?",
-        "questions": [
-          {
-            "id": "hd_c7_71",
-            "question": "休學後還可以預約學校的諮商嗎?",
-            "answer": "可以的喔。諮商輔導組服務本校所有\"具備學籍\"的學生。因此休學還是可以使用學校諮商資源的！(若是畢業或其他原因退學離校則可參考校外諮詢資源)"
-          }
-        ]
+        "id": "hd_c7_71",
+        "question": "休學後還可以預約學校的諮商嗎?",
+        "answer": "可以的喔。諮商輔導組服務本校所有\"具備學籍\"的學生。因此休學還是可以使用學校諮商資源的！(若是畢業或其他原因退學離校則可參考校外諮詢資源)"
       },
       {
-        "id": "hd_c7_g2",
-        "groupName": "哪裡有校外諮詢資源?",
-        "questions": [
-          {
-            "id": "hd_c7_72",
-            "question": "哪裡有校外諮詢資源?",
-            "answer": "Line的AI心靈會客室: <a href=\"https://line.me/R/ti/p/%40872ohpkw\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://line.me/R/ti/p/%40872ohpkw</a>\n校外資源一覽表: <a href=\"https://osa.nkust.edu.tw/p/406-1154-90391,r1783.php?Lang=zh-tw\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/p/406-1154-90391,r1783.php?Lang=zh-tw</a>\n鄰近諮商所、身心科、醫療資源:  <a href=\"https://osa.nkust.edu.tw/p/406-1154-90391,r1783.php?Lang=zh-tw\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/p/406-1154-90391,r1783.php?Lang=zh-tw</a>\n高雄市心理衛生、精神醫療:  <a href=\"https://osa.nkust.edu.tw/var/file/154/1154/img/2082/578337625.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/var/file/154/1154/img/2082/578337625.pdf</a>"
-          }
-        ]
+        "id": "hd_c7_72",
+        "question": "哪裡有校外諮詢資源?",
+        "answer": "Line的AI心靈會客室: <a href=\"https://line.me/R/ti/p/%40872ohpkw\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://line.me/R/ti/p/%40872ohpkw</a>\n校外資源一覽表: <a href=\"https://osa.nkust.edu.tw/p/406-1154-90391,r1783.php?Lang=zh-tw\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/p/406-1154-90391,r1783.php?Lang=zh-tw</a>\n鄰近諮商所、身心科、醫療資源:  <a href=\"https://osa.nkust.edu.tw/p/406-1154-90391,r1783.php?Lang=zh-tw\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/p/406-1154-90391,r1783.php?Lang=zh-tw</a>\n高雄市心理衛生、精神醫療:  <a href=\"https://osa.nkust.edu.tw/var/file/154/1154/img/2082/578337625.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline\">https://osa.nkust.edu.tw/var/file/154/1154/img/2082/578337625.pdf</a>"
       },
       {
-        "id": "hd_c7_g3",
-        "groupName": "以上都沒有我要的答案",
-        "questions": [
-          {
-            "id": "hd_c7_73",
-            "question": "以上都沒有我要的答案",
-            "answer": "很抱歉無法回答到您的問題，歡迎與我們聯繫，我們將協助您處理。\n方法1：\n平日 建工、楠梓 服務時間為週一至週五，09：00 － 21：00；第一、燕巢、旗津 服務時間為週一至週五，09：00 － 17：00\n電話：07-3814526\n分機12529、12550 (建工)\n分機31248(第一)\n分機22093(楠梓)\n分機18632、18634(燕巢)\n分機25091(旗津)\n\n方法2：\n心理諮詢信箱：dboffice01@nkust.edu.tw\n請敘明姓名、學號、問題、聯繫電話以利回覆或聯繫喔!"
-          }
-        ]
+        "id": "hd_c7_73",
+        "question": "以上都沒有我要的答案",
+        "answer": "很抱歉無法回答到您的問題，歡迎與我們聯繫，我們將協助您處理。\n方法1：\n平日 建工、楠梓 服務時間為週一至週五，09：00 － 21：00；第一、燕巢、旗津 服務時間為週一至週五，09：00 － 17：00\n電話：07-3814526\n分機12529、12550 (建工)\n分機31248(第一)\n分機22093(楠梓)\n分機18632、18634(燕巢)\n分機25091(旗津)\n\n方法2：\n心理諮詢信箱：dboffice01@nkust.edu.tw\n請敘明姓名、學號、問題、聯繫電話以利回覆或聯繫喔!"
       }
     ]
   }
